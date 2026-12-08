@@ -3,7 +3,7 @@
 
 provider "registry.terraform.io/hashicorp/google" {
   version     = "6.49.3"
-  constraints = "~> 6.49.0"
+  constraints = "6.49.3"
   hashes = [
     "h1:B0aAYvquRi10pbhds8EsrBUW/sy29ebAZ4f/4cyRfS8=",
     "h1:QkNVeJC7lrQa1pZuCrLBgq7hESIP5IdO1XVOVN0s7T4=",
