@@ -8,6 +8,19 @@ common:
     externalPort: 80
     internalPort: 9004
   container:
+    env:
+      # JVM flags. The java launcher reads JDK_JAVA_OPTIONS and logs it once at start ("Picked up ...").
+      # The value is in the pod spec, so a change rolls the pods and needs no new image.
+      - name: JDK_JAVA_OPTIONS
+        value: >-
+          -server
+          -Xmx768m
+          -Xms512m
+          -XX:+IgnoreUnrecognizedVMOptions
+          --enable-native-access=ALL-UNNAMED
+          --sun-misc-unsafe-memory-access=allow
+          -Dspring.config.location=/etc/application-config/application.properties
+          -Dfile.encoding=UTF-8
     labels: {customLogRetention: enabled}
     replicas: 1
     image: <+artifacts.primary.image>
@@ -37,8 +50,6 @@ common:
         name: application-config
   configmap:
     data:
-      JDK_JAVA_OPTIONS: -server -Xmx768m -Xms512m -XX:+IgnoreUnrecognizedVMOptions --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -Dspring.config.location=/etc/application-config/application.properties
-        -Dfile.encoding=UTF-8
       TZ: Europe/Oslo
     enabled: true
     toEnv: true
